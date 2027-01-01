@@ -1,0 +1,4 @@
+2025-11-02 09:14:01,112 ERROR [org.jboss.jca.core.connectionmanager.pool] (default task-12) IJ000453: Unable to get managed connection for java:jboss/datasources/PremiaDS: javax.resource.ResourceException: IJ000453: Unable to get managed connection
+2025-11-02 09:14:01,118 WARN  [com.premia.core.DbHelper] (default task-12) POOL_EXHAUSTION waiting for connection timed out after 30000ms
+2025-11-02 09:14:02,001 ERROR [stderr] (default task-12) java.sql.SQLException: Connection is not available, request timed out after 30000ms.
+2025-11-02 09:14:02,044 ERROR [com.premia.policy.IssueService] (default task-15) Failed to open policy session — datasource PremiaDS pool exhausted

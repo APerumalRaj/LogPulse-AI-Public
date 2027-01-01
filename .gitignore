@@ -1,0 +1,14 @@
+node_modules/
+target/
+.omega/
+.env
+private/mail.properties
+*.jar
+*.class
+.DS_Store
+Thumbs.db
+omega-agent/docs/proof/*.json
+
+*.mv.db
+*.mv.trace.db
+

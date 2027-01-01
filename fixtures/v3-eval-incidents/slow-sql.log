@@ -1,0 +1,7 @@
+2026-12-30 01:40:02.500 WARN  [hikari] HikariPool-1 - Connection is not available, request timed out after 2000ms.
+2026-12-30 01:40:02.510 WARN  [sql] long-running statement detected on accounts premium lookup
+2026-12-30 01:40:02.520 ERROR [http] invoice create timed out waiting for connection
+java.sql.SQLException: Connection is not available: pool exhausted (max=4)
+	at com.example.billing.db.ConnectionPool.borrow(ConnectionPool.java:24)
+	at com.example.billing.InvoiceService.generateInvoice(InvoiceService.java:22)
+2026-12-30 01:40:02.600 INFO  [health] status=UP

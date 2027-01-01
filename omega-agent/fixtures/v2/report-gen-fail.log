@@ -1,0 +1,4 @@
+2025-11-06 16:40:22,001 ERROR [com.premia.reports.Engine] (report-worker-2) Report generation failed for schedule DAILY_CLAIMS_SUMMARY
+2025-11-06 16:40:22,050 ERROR [com.premia.reports.Engine] (report-worker-2) java.io.IOException: No space left on device writing /var/premia/reports/tmp
+2025-11-06 16:40:22,100 WARN  [com.premia.reports] (report-worker-2) RESOURCE_EXHAUSTION disk full on report volume
+2025-11-06 16:40:23,000 ERROR [com.premia.reports.Engine] (report-worker-2) Aborting report job RPT-88421

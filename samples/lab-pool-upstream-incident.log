@@ -1,0 +1,9 @@
+﻿# SYNTHETIC LAB FIXTURE — NOT a production or customer log.
+# Generated for LogPulse public demo reproducibility (V5.9.4.1).
+# Labels: DEMO_REPLAY · SYNTHETIC · NO_CUSTOMER_DATA
+
+2026-12-19 08:30:12 ERROR [LAB_ERROR_LOG] POOL_EXHAUSTION HikariPool-LAB - Connection is not available, request timed out after 30000ms
+2026-12-19 08:30:18 ERROR [LAB_ERROR_LOG] POOL_EXHAUSTION HikariPool-LAB - Connection is not available, request timed out after 30000ms
+2026-12-19 08:35:01 ERROR [LAB_ERROR_LOG] UPSTREAM_503 HTTP 503 Service Unavailable posting batch #LAB-1001 to rating-service
+2026-12-19 08:35:05 ERROR [LAB_ERROR_LOG] UPSTREAM_503 HTTP 503 Service Unavailable posting batch #LAB-1002 to rating-service
+2026-12-19 08:40:00 WARN  [LAB_ERROR_LOG] VALIDATION_REQUIRED_FIELD endorsement field missing (Batch #LAB-UW-1)

@@ -1,0 +1,11 @@
+{
+  "disclosure": "Disclosed site policy / RCA defaults — not live model judgment.",
+  "policies": [
+    { "signatureKey": "WFLY_DEPLOY_FAILURE", "severity": "CRITICAL", "route": "ESCALATE_SUPPORT" },
+    { "signatureKey": "FINANCE_BRIDGE_503", "severity": "CRITICAL", "route": "ESCALATE_SUPPORT" },
+    { "signatureKey": "FP-210023", "severity": "HIGH", "route": "ANALYST_REVIEW" },
+    { "signatureKey": "POOL_EXHAUSTION", "severity": "HIGH", "route": "ANALYST_REVIEW", "note": "MEDIUM if count < 3" },
+    { "signatureKey": "VALIDATION_REQUIRED_FIELD", "severity": "LOW", "route": "KEEP_IN_LOG" },
+    { "signatureKey": "APP_ERR_*", "severity": "MEDIUM", "route": "ANALYST_REVIEW", "note": "Novel signatures until independent evidence" }
+  ]
+}

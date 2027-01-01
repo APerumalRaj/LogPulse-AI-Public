@@ -1,0 +1,32 @@
+services:
+  logpulse-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logpulse-ai
+    ports:
+      - "127.0.0.1:8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - SERVER_PORT=8787
+      - LOGPULSE_BIND_ADDRESS=0.0.0.0
+      - LOGPULSE_ALLOWED_HOSTS=${LOGPULSE_ALLOWED_HOSTS:-*}
+      - LOGPULSE_PUBLIC_URL=${LOGPULSE_PUBLIC_URL:-http://127.0.0.1:8787/}
+      - LP_SYNTHETIC_SITE=ALPHA
+      - LP_INIA_URL=${LP_INIA_URL:-}
+      - LP_MADA_WINSCP_DIR=${LP_MADA_WINSCP_DIR:-}
+      - LP_MADA_UAT_DIR=${LP_MADA_UAT_DIR:-}
+    volumes:
+      - ./samples:/app/samples:ro
+      - logpulse_data:/app/private
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8787/api/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+    restart: unless-stopped
+
+volumes:
+  logpulse_data:

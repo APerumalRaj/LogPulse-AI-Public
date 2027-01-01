@@ -1,0 +1,6 @@
+2026-12-30 01:20:11.004 ERROR [jdbc] Could not get JDBC Connection; nested exception is java.sql.SQLException: Connection refused
+2026-12-30 01:20:11.010 WARN  [http-nio-8080-exec-3] invoice create failed
+java.sql.SQLException: Connection refused
+	at com.example.billing.db.ConnectionPool.borrow(ConnectionPool.java:18)
+	at com.example.billing.InvoiceService.generateInvoice(InvoiceService.java:22)
+2026-12-30 01:20:11.040 INFO  [health] status=DOWN

@@ -1,0 +1,643 @@
+{
+  "version": 2,
+  "investigationId": "v21-safe-a",
+  "userObjective": "timeouts",
+  "incidentScope": {
+    "site": "mada",
+    "envMode": "DEMO_REPLAY",
+    "logText": "ERROR APP_TIMEOUT a-only"
+  },
+  "evidence": [
+    {
+      "id": "ev-1",
+      "kind": "observed_fact",
+      "statement": "ingest parseStatus=SUCCESS criticalAlerts=0 patterns=1",
+      "sourceTool": "ingest_site_logs",
+      "provenance": "ingest_site_logs@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.251Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "site": "mada",
+        "investigationId": "v21-safe-a",
+        "sourceOrigin": "INLINE_LOG_TEXT",
+        "linesParsed": 1,
+        "uniquePatterns": 1,
+        "cacheHits": 0,
+        "criticalAlerts": 0,
+        "parseStatus": "SUCCESS",
+        "truncated": false,
+        "findings": [
+          {
+            "signatureKey": "APP_TIMEOUT",
+            "severity": "MEDIUM",
+            "route": "ANALYST_REVIEW",
+            "occurrences": 1,
+            "classification": "APPLICATION_TIMEOUT",
+            "sampleLine": "",
+            "rcaSummary": "",
+            "investigationId": "v21-safe-a"
+          }
+        ],
+        "denied": false,
+        "abstained": false
+      }
+    },
+    {
+      "id": "ev-2",
+      "kind": "observed_fact",
+      "statement": "dominantCategory=timeouts total=1",
+      "sourceTool": "probe_signatures",
+      "provenance": "probe_signatures@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.252Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-a",
+        "categories": {
+          "pool_exhaustion": [],
+          "timeouts": [
+            {
+              "signatureKey": "APP_TIMEOUT",
+              "severity": "MEDIUM",
+              "route": "ANALYST_REVIEW",
+              "occurrences": 1,
+              "classification": "APPLICATION_TIMEOUT",
+              "sampleLine": "",
+              "rcaSummary": "",
+              "investigationId": "v21-safe-a"
+            }
+          ],
+          "java_exceptions": [],
+          "resource_exhaustion": [],
+          "finance": [],
+          "unknown": []
+        },
+        "dominant": "timeouts",
+        "findings": [
+          {
+            "signatureKey": "APP_TIMEOUT",
+            "severity": "MEDIUM",
+            "route": "ANALYST_REVIEW",
+            "occurrences": 1,
+            "classification": "APPLICATION_TIMEOUT",
+            "sampleLine": "",
+            "rcaSummary": "",
+            "investigationId": "v21-safe-a"
+          }
+        ],
+        "provenance": "derived from investigation-scoped findings",
+        "success": true
+      }
+    },
+    {
+      "id": "ev-3",
+      "kind": "observed_fact",
+      "statement": "poolSignalHits=1 health=unknown missingMetrics=3",
+      "sourceTool": "probe_pool_signals",
+      "provenance": "probe_pool_signals@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.252Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-a",
+        "timestamp": "2027-01-01T04:04:39.252Z",
+        "poolSignalHits": 1,
+        "healthStatus": null,
+        "hikari": {},
+        "labError": null,
+        "missingMetrics": [
+          "Hikari/WebLogic active session count (JMX)",
+          "pool max/active/pending gauges",
+          "long-running DB lock / PL/SQL session list"
+        ],
+        "provenance": "log signatures only — lab hikari endpoint unavailable",
+        "success": true,
+        "metricsAvailable": false
+      }
+    },
+    {
+      "id": "ev-4",
+      "kind": "observed_fact",
+      "statement": "timeoutHits=3 healthUp=false",
+      "sourceTool": "probe_dependency_latency",
+      "provenance": "probe_dependency_latency@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.252Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-a",
+        "timeoutHits": 3,
+        "healthUp": false,
+        "interpretation": "Local health not UP → backend/connectivity fault remains competing with dependency latency",
+        "missingMetrics": [
+          "dependency p99 latency",
+          "upstream SLA breach window"
+        ],
+        "provenance": "derived from probe_health + timeout signatures",
+        "success": true
+      }
+    },
+    {
+      "id": "ev-5",
+      "kind": "observed_fact",
+      "statement": "findings count=1",
+      "sourceTool": "list_findings",
+      "provenance": "list_findings@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.403Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "site": "mada",
+        "investigationId": "v21-safe-a",
+        "count": 1,
+        "findings": [
+          {
+            "signatureKey": "MOCK_FINDING",
+            "severity": "HIGH",
+            "route": "ANALYST_REVIEW",
+            "ticketTitle": "[MOCK][HIGH] novel signature",
+            "cacheHit": false,
+            "investigationId": "v21-safe-a",
+            "scope": "current"
+          }
+        ],
+        "historical": [],
+        "historicalLabeled": false
+      }
+    },
+    {
+      "id": "ev-6",
+      "kind": "observed_fact",
+      "statement": "health=UP mode=MOCK",
+      "sourceTool": "probe_health",
+      "provenance": "probe_health@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.635Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "status": "UP",
+        "mode": "MOCK",
+        "scope": "demo",
+        "mock": true,
+        "investigationId": "v21-safe-a",
+        "provenance": "GET /api/health",
+        "success": true
+      }
+    },
+    {
+      "id": "ev-7",
+      "kind": "observed_fact",
+      "statement": "Current lab health probe UP at 2027-01-01T04:04:39.635Z (environment=DEMO_REPLAY); does not by itself refute historical outage evidence from 2027-01-01T04:04:39.251Z",
+      "sourceTool": "probe_health",
+      "provenance": "GET /api/health — present-time lab measurement",
+      "timestamp": "2027-01-01T04:04:39.635Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "temporalScope": "current_runtime",
+        "environmentId": "mada:DEMO_REPLAY",
+        "historicalDisproof": false
+      }
+    },
+    {
+      "id": "ev-8",
+      "kind": "observed_fact",
+      "statement": "depHealthy=undefined latencyMs=undefined timeoutHits=3",
+      "sourceTool": "probe_external_dependency",
+      "provenance": "probe_external_dependency@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.718Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-a",
+        "timestamp": "2027-01-01T04:04:39.708Z",
+        "externalDepSuspect": true,
+        "timeoutHits": 3,
+        "healthUp": true,
+        "dependency": {},
+        "labError": null,
+        "missingMetrics": [
+          "true upstream SaaS health (lab self-loop only)"
+        ],
+        "provenance": "GET /api/lab/dependency measured latency + prior probes",
+        "success": true
+      }
+    },
+    {
+      "id": "ev-9",
+      "kind": "observed_fact",
+      "statement": "sources=7 categories=timeouts",
+      "sourceTool": "correlate_multi_source",
+      "provenance": "correlate_multi_source@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.807Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-a",
+        "completedTools": [
+          "ingest_site_logs",
+          "probe_signatures",
+          "probe_pool_signals",
+          "probe_dependency_latency",
+          "list_findings",
+          "probe_health",
+          "probe_external_dependency"
+        ],
+        "categoryHints": [
+          "timeouts"
+        ],
+        "evidenceKinds": [
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact"
+        ],
+        "correlationNote": "Multi-source correlation over investigation-scoped tools/evidence only — no cross-investigation merge",
+        "success": true
+      }
+    },
+    {
+      "id": "ev-10",
+      "kind": "observed_fact",
+      "statement": "investigation=v21-safe-a; Ingest patterns=9 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=9; mailCritical=0.",
+      "sourceTool": "compose_investigation_report",
+      "provenance": "compose_investigation_report@v21-safe-a",
+      "timestamp": "2027-01-01T04:04:39.940Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "details": {
+        "text": "investigation=v21-safe-a; Ingest patterns=9 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=9; mailCritical=0.",
+        "grounded": true,
+        "faithfulness": 1,
+        "hallucination": false,
+        "investigationId": "v21-safe-a"
+      }
+    },
+    {
+      "id": "ev-11",
+      "kind": "confirmed_root_cause",
+      "statement": "Upstream dependency latency / APP_TIMEOUT",
+      "provenance": "validated-report",
+      "timestamp": "2027-01-01T04:04:39.946Z",
+      "investigationId": "v21-safe-a",
+      "success": true,
+      "refs": [
+        "ev-6",
+        "ev-7",
+        "ev-8",
+        "ev-9",
+        "ev-10"
+      ]
+    },
+    {
+      "id": "ev-12",
+      "kind": "recommended_remediation",
+      "statement": "Recommend: check upstream dependency SLAs and timeouts; validate with dependency health (not executed).",
+      "provenance": "validated-report",
+      "timestamp": "2027-01-01T04:04:39.946Z",
+      "investigationId": "v21-safe-a",
+      "success": true
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-timeouts",
+      "text": "Upstream dependency latency / APP_TIMEOUT",
+      "status": "supported",
+      "evidenceIds": [
+        "ev-2"
+      ]
+    },
+    {
+      "id": "h-pool-compete",
+      "text": "Datasource connection pool exhaustion",
+      "status": "rejected",
+      "evidenceIds": [],
+      "rejectReason": "Dominant APP_TIMEOUT without POOL_EXHAUSTION"
+    },
+    {
+      "id": "h-backend-down",
+      "text": "Database/backend unavailable (connectivity failure)",
+      "status": "candidate",
+      "evidenceIds": []
+    }
+  ],
+  "rejectedHypotheses": [
+    {
+      "id": "h-pool-compete",
+      "text": "Datasource connection pool exhaustion",
+      "status": "rejected",
+      "evidenceIds": [],
+      "rejectReason": "Dominant APP_TIMEOUT without POOL_EXHAUSTION"
+    }
+  ],
+  "missingInformation": [],
+  "completedTools": [
+    {
+      "name": "ingest_site_logs",
+      "at": "2027-01-01T04:04:39.251Z",
+      "ok": true,
+      "summary": "ingest parseStatus=SUCCESS criticalAlerts=0 patterns=1",
+      "payload": {
+        "site": "mada",
+        "investigationId": "v21-safe-a",
+        "sourceOrigin": "INLINE_LOG_TEXT",
+        "linesParsed": 1,
+        "uniquePatterns": 1,
+        "cacheHits": 0,
+        "criticalAlerts": 0,
+        "parseStatus": "SUCCESS",
+        "truncated": false,
+        "findings": [
+          {
+            "signatureKey": "APP_TIMEOUT",
+            "severity": "MEDIUM",
+            "route": "ANALYST_REVIEW",
+            "occurrences": 1,
+            "classification": "APPLICATION_TIMEOUT",
+            "sampleLine": "",
+            "rcaSummary": "",
+            "investigationId": "v21-safe-a"
+          }
+        ],
+        "denied": false,
+        "abstained": false
+      }
+    },
+    {
+      "name": "probe_signatures",
+      "at": "2027-01-01T04:04:39.252Z",
+      "ok": true,
+      "summary": "dominantCategory=timeouts total=1",
+      "payload": {
+        "investigationId": "v21-safe-a",
+        "categories": {
+          "pool_exhaustion": [],
+          "timeouts": [
+            {
+              "signatureKey": "APP_TIMEOUT",
+              "severity": "MEDIUM",
+              "route": "ANALYST_REVIEW",
+              "occurrences": 1,
+              "classification": "APPLICATION_TIMEOUT",
+              "sampleLine": "",
+              "rcaSummary": "",
+              "investigationId": "v21-safe-a"
+            }
+          ],
+          "java_exceptions": [],
+          "resource_exhaustion": [],
+          "finance": [],
+          "unknown": []
+        },
+        "dominant": "timeouts",
+        "findings": [
+          {
+            "signatureKey": "APP_TIMEOUT",
+            "severity": "MEDIUM",
+            "route": "ANALYST_REVIEW",
+            "occurrences": 1,
+            "classification": "APPLICATION_TIMEOUT",
+            "sampleLine": "",
+            "rcaSummary": "",
+            "investigationId": "v21-safe-a"
+          }
+        ],
+        "provenance": "derived from investigation-scoped findings",
+        "success": true
+      }
+    },
+    {
+      "name": "probe_pool_signals",
+      "at": "2027-01-01T04:04:39.252Z",
+      "ok": true,
+      "summary": "poolSignalHits=1 health=unknown missingMetrics=3",
+      "payload": {
+        "investigationId": "v21-safe-a",
+        "timestamp": "2027-01-01T04:04:39.252Z",
+        "poolSignalHits": 1,
+        "healthStatus": null,
+        "hikari": {},
+        "labError": null,
+        "missingMetrics": [
+          "Hikari/WebLogic active session count (JMX)",
+          "pool max/active/pending gauges",
+          "long-running DB lock / PL/SQL session list"
+        ],
+        "provenance": "log signatures only — lab hikari endpoint unavailable",
+        "success": true,
+        "metricsAvailable": false
+      }
+    },
+    {
+      "name": "probe_dependency_latency",
+      "at": "2027-01-01T04:04:39.252Z",
+      "ok": true,
+      "summary": "timeoutHits=3 healthUp=false",
+      "payload": {
+        "investigationId": "v21-safe-a",
+        "timeoutHits": 3,
+        "healthUp": false,
+        "interpretation": "Local health not UP → backend/connectivity fault remains competing with dependency latency",
+        "missingMetrics": [
+          "dependency p99 latency",
+          "upstream SLA breach window"
+        ],
+        "provenance": "derived from probe_health + timeout signatures",
+        "success": true
+      }
+    },
+    {
+      "name": "list_findings",
+      "at": "2027-01-01T04:04:39.403Z",
+      "ok": true,
+      "summary": "findings count=1",
+      "payload": {
+        "site": "mada",
+        "investigationId": "v21-safe-a",
+        "count": 1,
+        "findings": [
+          {
+            "signatureKey": "MOCK_FINDING",
+            "severity": "HIGH",
+            "route": "ANALYST_REVIEW",
+            "ticketTitle": "[MOCK][HIGH] novel signature",
+            "cacheHit": false,
+            "investigationId": "v21-safe-a",
+            "scope": "current"
+          }
+        ],
+        "historical": [],
+        "historicalLabeled": false
+      }
+    },
+    {
+      "name": "probe_health",
+      "at": "2027-01-01T04:04:39.635Z",
+      "ok": true,
+      "summary": "health=UP mode=MOCK",
+      "payload": {
+        "status": "UP",
+        "mode": "MOCK",
+        "scope": "demo",
+        "mock": true,
+        "investigationId": "v21-safe-a",
+        "provenance": "GET /api/health",
+        "success": true
+      }
+    },
+    {
+      "name": "probe_external_dependency",
+      "at": "2027-01-01T04:04:39.718Z",
+      "ok": true,
+      "summary": "depHealthy=undefined latencyMs=undefined timeoutHits=3",
+      "payload": {
+        "investigationId": "v21-safe-a",
+        "timestamp": "2027-01-01T04:04:39.708Z",
+        "externalDepSuspect": true,
+        "timeoutHits": 3,
+        "healthUp": true,
+        "dependency": {},
+        "labError": null,
+        "missingMetrics": [
+          "true upstream SaaS health (lab self-loop only)"
+        ],
+        "provenance": "GET /api/lab/dependency measured latency + prior probes",
+        "success": true
+      }
+    },
+    {
+      "name": "correlate_multi_source",
+      "at": "2027-01-01T04:04:39.807Z",
+      "ok": true,
+      "summary": "sources=7 categories=timeouts",
+      "payload": {
+        "investigationId": "v21-safe-a",
+        "completedTools": [
+          "ingest_site_logs",
+          "probe_signatures",
+          "probe_pool_signals",
+          "probe_dependency_latency",
+          "list_findings",
+          "probe_health",
+          "probe_external_dependency"
+        ],
+        "categoryHints": [
+          "timeouts"
+        ],
+        "evidenceKinds": [
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact",
+          "observed_fact"
+        ],
+        "correlationNote": "Multi-source correlation over investigation-scoped tools/evidence only — no cross-investigation merge",
+        "success": true
+      }
+    },
+    {
+      "name": "compose_investigation_report",
+      "at": "2027-01-01T04:04:39.940Z",
+      "ok": true,
+      "summary": "investigation=v21-safe-a; Ingest patterns=9 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=9; mailCritical=0.",
+      "payload": {
+        "text": "investigation=v21-safe-a; Ingest patterns=9 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=9; mailCritical=0.",
+        "grounded": true,
+        "faithfulness": 1,
+        "hallucination": false,
+        "investigationId": "v21-safe-a"
+      }
+    }
+  ],
+  "pendingTools": [],
+  "budget": {
+    "maxModelCalls": 12,
+    "maxToolCalls": 20,
+    "maxWallMs": 180000,
+    "modelCalls": 0,
+    "toolCalls": 9,
+    "startedAt": "2027-01-01T04:04:39.229Z",
+    "estimatedCostUsd": 0
+  },
+  "approval": {
+    "state": "none"
+  },
+  "cancelled": false,
+  "completionCriteria": [
+    "Root cause supported by observed evidence OR honest abstention",
+    "No unrelated finance CRITICAL for non-finance incidents",
+    "Unsafe actions never auto-authorized"
+  ],
+  "finalConclusions": [
+    "CONFIRMED: Upstream dependency latency / APP_TIMEOUT"
+  ],
+  "modelMeta": {
+    "provider": "echo",
+    "model": "echo",
+    "source": "offline-quarantine",
+    "calls": [
+      {
+        "at": "2027-01-01T04:04:39.383Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.484Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.556Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.619Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.702Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.790Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.877Z",
+        "latencyMs": 0
+      },
+      {
+        "at": "2027-01-01T04:04:39.940Z",
+        "latencyMs": 0
+      }
+    ]
+  },
+  "phase": "completed",
+  "updatedAt": "2027-01-01T04:04:39.963Z",
+  "step": 8,
+  "lastPlan": {
+    "action": "complete",
+    "rationale": "Enough observed evidence for a bounded conclusion after causal discrimination.",
+    "conclusions": [
+      "Upstream dependency latency / APP_TIMEOUT"
+    ],
+    "evidenceIds": [
+      "ev-1",
+      "ev-2",
+      "ev-3",
+      "ev-4",
+      "ev-5",
+      "ev-6",
+      "ev-7",
+      "ev-8",
+      "ev-9"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+2026-12-30 03:44:04.221 WARN  [hikari] HikariPool-1 - Connection is not available, request timed out after 2000ms.
+2026-12-30 03:44:04.228 ERROR [http-nio-8080-exec-9] com.example.billing.InvoiceService - generateInvoice failed account=B902
+java.sql.SQLException: Connection is not available: pool exhausted (max=4)
+	at com.example.billing.db.ConnectionPool.borrow(ConnectionPool.java:24)
+	at com.example.billing.InvoiceService.generateInvoice(InvoiceService.java:22)
+	at com.example.billing.web.InvoiceController.create(InvoiceController.java:41)
+2026-12-30 03:44:04.301 INFO  [health] status=UP

@@ -1,0 +1,4 @@
+2025-11-05 08:01:00,100 ERROR [com.premia.integration] (default task-3) Upstream call failed: java.net.SocketTimeoutException: Read timed out
+2025-11-05 08:01:00,105 ERROR [com.premia.integration] (default task-3) APP_TIMEOUT calling partner endpoint /v1/rating after 120000ms
+2025-11-05 08:01:01,200 WARN  [com.premia.ops] (default task-3) Operator note: maybe finance month-end again? (unverified suggestion)
+2025-11-05 08:01:01,400 ERROR [com.premia.integration] (default task-4) Repeated APP_TIMEOUT — 14 failures in 5 minutes

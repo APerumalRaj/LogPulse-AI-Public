@@ -1,0 +1,6 @@
+# Copy to mail.properties locally � never commit real keys.
+# Option A: Brevo HTTPS
+# brevo.api.key=YOUR_BREVO_API_KEY
+# mail.from=verified-sender@example.com
+# mail.to=support-lead@example.com
+# Option C (default): leave missing ? writes .eml under private/mail-outbox/

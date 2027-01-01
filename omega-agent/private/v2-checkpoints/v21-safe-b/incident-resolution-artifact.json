@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "investigationId": "v21-safe-b",
+  "generatedAt": "2027-01-01T04:04:40.137Z",
+  "modelRequested": "echo",
+  "modelActual": null,
+  "providerSource": "offline-quarantine",
+  "incidentSummary": "finance — outcome=abstained; cause=Insufficient log context: missing-log-path",
+  "affectedServiceOrComponent": "external dependency",
+  "severityAndImpact": {
+    "statement": "Severity/impact not asserted — insufficient verified impact evidence",
+    "evidenceSupported": false,
+    "note": "No user counts, revenue impact, or SLA breach times are invented."
+  },
+  "incidentTimeline": [
+    {
+      "event": "investigation_started",
+      "source": "investigation-state"
+    },
+    {
+      "at": "2027-01-01T04:04:40.002Z",
+      "event": "tool:ingest_site_logs",
+      "source": "failed"
+    },
+    {
+      "at": "2027-01-01T04:04:40.013Z",
+      "event": "tool:probe_signatures",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:40.014Z",
+      "event": "tool:probe_pool_signals",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:40.120Z",
+      "event": "phase:abstained",
+      "source": "investigation-state"
+    }
+  ],
+  "observedSymptoms": [
+    "dominantCategory=unknown total=1",
+    "poolSignalHits=1 health=unknown missingMetrics=3"
+  ],
+  "investigatedHypotheses": [
+    {
+      "id": "h-finance",
+      "text": "Financial reconciliation failure (LMRECIRSS / FP-210023)",
+      "status": "candidate",
+      "evidenceIds": []
+    }
+  ],
+  "rejectedHypotheses": [],
+  "verifiedOrLikelyRootCause": {
+    "verified": [],
+    "likely": [],
+    "inferences": []
+  },
+  "runtimeEvidence": [
+    "ingest_site_logs: ingest parseStatus=EMPTY_INPUT criticalAlerts=0 patterns=0",
+    "probe_signatures: dominantCategory=unknown total=1",
+    "probe_pool_signals: poolSignalHits=1 health=unknown missingMetrics=3"
+  ],
+  "sourceCodeReferences": [],
+  "recommendedRemediation": [],
+  "remediationRisks": [
+    "Remediation not executed by the agent in hackathon scope.",
+    "Pool/size changes or restarts can cause brief availability impact if applied without change control.",
+    "Source fixes require review, test, and authorized deploy."
+  ],
+  "verificationProcedure": [
+    "Re-ingest same investigationId and compare signature counts",
+    "Confirm remediation only after human approval and verified side-effect journal"
+  ],
+  "remainingUncertainties": [
+    "readable logText or existing logPath for this investigation",
+    "Stronger root-cause evidence (metrics, dependency health, or finance signatures)"
+  ],
+  "escalationRequirements": [
+    "Escalate to human on-call with attached evidence pack and missingInformation list."
+  ],
+  "customerSafeCommunicationDraft": "We are investigating a production incident affecting the reported service path. Current focus area: external dependency. We do not yet have a verified root cause; investigation is continuing or escalated. We will share confirmed facts only; no speculative customer impact numbers are included.",
+  "sections": {
+    "facts": [
+      "dominantCategory=unknown total=1",
+      "poolSignalHits=1 health=unknown missingMetrics=3"
+    ],
+    "recommendations": [],
+    "uncertainty": [
+      "readable logText or existing logPath for this investigation",
+      "Stronger root-cause evidence (metrics, dependency health, or finance signatures)"
+    ]
+  }
+}

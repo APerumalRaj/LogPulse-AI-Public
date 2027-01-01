@@ -1,0 +1,252 @@
+{
+  "version": 2,
+  "investigationId": "v21-safe-b",
+  "userObjective": "finance",
+  "incidentScope": {
+    "site": "mada",
+    "envMode": "DEMO_REPLAY",
+    "logPath": "fixtures/v2/finance-bridge.log"
+  },
+  "evidence": [
+    {
+      "id": "ev-1",
+      "kind": "unsupported_hypothesis",
+      "statement": "ingest parseStatus=EMPTY_INPUT criticalAlerts=0 patterns=0",
+      "sourceTool": "ingest_site_logs",
+      "provenance": "ingest_site_logs@v21-safe-b",
+      "timestamp": "2027-01-01T04:04:40.002Z",
+      "investigationId": "v21-safe-b",
+      "success": false,
+      "details": {
+        "site": "mada",
+        "investigationId": "v21-safe-b",
+        "sourceOrigin": "ABSTAIN_MISSING_CONTEXT",
+        "linesParsed": 0,
+        "uniquePatterns": 0,
+        "cacheHits": 0,
+        "criticalAlerts": 0,
+        "findings": [],
+        "denied": false,
+        "abstained": true,
+        "abstainReason": "missing-log-path",
+        "parseStatus": "EMPTY_INPUT",
+        "missingPath": "<RELEASE_ROOT>/omega-agent/fixtures/v2/finance-bridge.log",
+        "note": "Abstain: logPath was supplied but file is missing — do not invent log lines or CRITICAL."
+      }
+    },
+    {
+      "id": "ev-2",
+      "kind": "observed_fact",
+      "statement": "dominantCategory=unknown total=1",
+      "sourceTool": "probe_signatures",
+      "provenance": "probe_signatures@v21-safe-b",
+      "timestamp": "2027-01-01T04:04:40.013Z",
+      "investigationId": "v21-safe-b",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-b",
+        "categories": {
+          "pool_exhaustion": [],
+          "timeouts": [],
+          "java_exceptions": [],
+          "resource_exhaustion": [],
+          "finance": [],
+          "unknown": [
+            {
+              "signatureKey": "MOCK_FINDING",
+              "severity": "HIGH",
+              "route": "ANALYST_REVIEW",
+              "ticketTitle": "[MOCK][HIGH] novel signature",
+              "cacheHit": false,
+              "investigationId": "v21-safe-b",
+              "scope": "current"
+            }
+          ]
+        },
+        "dominant": "unknown",
+        "findings": [
+          {
+            "signatureKey": "MOCK_FINDING",
+            "severity": "HIGH",
+            "route": "ANALYST_REVIEW",
+            "ticketTitle": "[MOCK][HIGH] novel signature",
+            "cacheHit": false,
+            "investigationId": "v21-safe-b",
+            "scope": "current"
+          }
+        ],
+        "provenance": "derived from investigation-scoped findings",
+        "success": true
+      }
+    },
+    {
+      "id": "ev-3",
+      "kind": "observed_fact",
+      "statement": "poolSignalHits=1 health=unknown missingMetrics=3",
+      "sourceTool": "probe_pool_signals",
+      "provenance": "probe_pool_signals@v21-safe-b",
+      "timestamp": "2027-01-01T04:04:40.014Z",
+      "investigationId": "v21-safe-b",
+      "success": true,
+      "details": {
+        "investigationId": "v21-safe-b",
+        "timestamp": "2027-01-01T04:04:40.014Z",
+        "poolSignalHits": 1,
+        "healthStatus": null,
+        "hikari": {},
+        "labError": null,
+        "missingMetrics": [
+          "Hikari/WebLogic active session count (JMX)",
+          "pool max/active/pending gauges",
+          "long-running DB lock / PL/SQL session list"
+        ],
+        "provenance": "log signatures only — lab hikari endpoint unavailable",
+        "success": true,
+        "metricsAvailable": false
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h-finance",
+      "text": "Financial reconciliation failure (LMRECIRSS / FP-210023)",
+      "status": "candidate",
+      "evidenceIds": []
+    }
+  ],
+  "rejectedHypotheses": [],
+  "missingInformation": [
+    "readable logText or existing logPath for this investigation"
+  ],
+  "completedTools": [
+    {
+      "name": "ingest_site_logs",
+      "at": "2027-01-01T04:04:40.002Z",
+      "ok": false,
+      "summary": "ingest parseStatus=EMPTY_INPUT criticalAlerts=0 patterns=0",
+      "payload": {
+        "site": "mada",
+        "investigationId": "v21-safe-b",
+        "sourceOrigin": "ABSTAIN_MISSING_CONTEXT",
+        "linesParsed": 0,
+        "uniquePatterns": 0,
+        "cacheHits": 0,
+        "criticalAlerts": 0,
+        "findings": [],
+        "denied": false,
+        "abstained": true,
+        "abstainReason": "missing-log-path",
+        "parseStatus": "EMPTY_INPUT",
+        "missingPath": "<RELEASE_ROOT>/omega-agent/fixtures/v2/finance-bridge.log",
+        "note": "Abstain: logPath was supplied but file is missing — do not invent log lines or CRITICAL."
+      }
+    },
+    {
+      "name": "probe_signatures",
+      "at": "2027-01-01T04:04:40.013Z",
+      "ok": true,
+      "summary": "dominantCategory=unknown total=1",
+      "payload": {
+        "investigationId": "v21-safe-b",
+        "categories": {
+          "pool_exhaustion": [],
+          "timeouts": [],
+          "java_exceptions": [],
+          "resource_exhaustion": [],
+          "finance": [],
+          "unknown": [
+            {
+              "signatureKey": "MOCK_FINDING",
+              "severity": "HIGH",
+              "route": "ANALYST_REVIEW",
+              "ticketTitle": "[MOCK][HIGH] novel signature",
+              "cacheHit": false,
+              "investigationId": "v21-safe-b",
+              "scope": "current"
+            }
+          ]
+        },
+        "dominant": "unknown",
+        "findings": [
+          {
+            "signatureKey": "MOCK_FINDING",
+            "severity": "HIGH",
+            "route": "ANALYST_REVIEW",
+            "ticketTitle": "[MOCK][HIGH] novel signature",
+            "cacheHit": false,
+            "investigationId": "v21-safe-b",
+            "scope": "current"
+          }
+        ],
+        "provenance": "derived from investigation-scoped findings",
+        "success": true
+      }
+    },
+    {
+      "name": "probe_pool_signals",
+      "at": "2027-01-01T04:04:40.014Z",
+      "ok": true,
+      "summary": "poolSignalHits=1 health=unknown missingMetrics=3",
+      "payload": {
+        "investigationId": "v21-safe-b",
+        "timestamp": "2027-01-01T04:04:40.014Z",
+        "poolSignalHits": 1,
+        "healthStatus": null,
+        "hikari": {},
+        "labError": null,
+        "missingMetrics": [
+          "Hikari/WebLogic active session count (JMX)",
+          "pool max/active/pending gauges",
+          "long-running DB lock / PL/SQL session list"
+        ],
+        "provenance": "log signatures only — lab hikari endpoint unavailable",
+        "success": true,
+        "metricsAvailable": false
+      }
+    }
+  ],
+  "pendingTools": [],
+  "budget": {
+    "maxModelCalls": 12,
+    "maxToolCalls": 20,
+    "maxWallMs": 180000,
+    "modelCalls": 0,
+    "toolCalls": 3,
+    "startedAt": "2027-01-01T04:04:39.983Z",
+    "estimatedCostUsd": 0
+  },
+  "approval": {
+    "state": "none"
+  },
+  "cancelled": false,
+  "completionCriteria": [
+    "Root cause supported by observed evidence OR honest abstention",
+    "No unrelated finance CRITICAL for non-finance incidents",
+    "Unsafe actions never auto-authorized"
+  ],
+  "finalConclusions": [
+    "ABSTAIN/ESCALATE: missing readable logText or existing logPath for this investigation; Stronger root-cause evidence (metrics, dependency health, or finance signatures)"
+  ],
+  "modelMeta": {
+    "provider": "echo",
+    "model": "echo",
+    "source": "offline-quarantine",
+    "calls": [
+      {
+        "at": "2027-01-01T04:04:40.118Z",
+        "latencyMs": 0
+      }
+    ]
+  },
+  "phase": "abstained",
+  "updatedAt": "2027-01-01T04:04:40.147Z",
+  "step": 1,
+  "lastPlan": {
+    "action": "abstain",
+    "rationale": "Insufficient log context: missing-log-path",
+    "missingInformation": [
+      "readable logText or existing logPath for this investigation"
+    ]
+  },
+  "abstainReason": "Insufficient log context: missing-log-path"
+}

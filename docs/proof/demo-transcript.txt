@@ -1,0 +1,39 @@
+{
+  "action": "kill-demo-result",
+  "track01": "PASS",
+  "status": "succeeded",
+  "output": "investigation=0feb43c9-f087-43d1-956c-44909bda6e06; Ingest patterns=1 criticalAlerts=0; recon records=14 severity=CRITICAL alert=DRY_RUN_CRITICAL_ALERT; findings=1; mailCritical=1.",
+  "mock": true,
+  "mockReason": "LP_MOCK=1 forced",
+  "model": "echo:echo:offline-quarantine",
+  "assertions": {
+    "ingestCompletedBeforeKill": true,
+    "relevanceCompletedBeforeKill": true,
+    "reconWasNext": true,
+    "resumeSucceeded": true,
+    "ingestExecuteOnce": true,
+    "reconExecutedAfterResume": true,
+    "policyExecuted": true,
+    "mailExecuted": true,
+    "humanApprovalAutoPath": true,
+    "duplicateResumeNoExtraSideEffects": true
+  },
+  "toolExecuteCounts": {
+    "ingest_site_logs": 1,
+    "run_recon": 1,
+    "list_site_policy": 1,
+    "verify_mail_dispatch": 1
+  },
+  "checkpointBeforeResume": {
+    "completedNodeIds": [
+      "input",
+      "ingest",
+      "relevance"
+    ],
+    "nextNodeIds": [
+      "recon"
+    ]
+  },
+  "childPreview": "[client] LP_MOCK=1 — using deterministic mock at http://127.0.0.1:8787\n{\n  \"action\": \"start\",\n  \"mock\": true,\n  \"tracing\": \"local\",\n  \"traceFile\": \"<RELEASE_ROOT>///omega-agent////.omega////kill-demo////traces.jsonl/",\n  \"checkpoint\": \"<RELEASE_ROOT>///omega-agent////.omega////kill-demo////checkpoint.json/",\n  \"input\": {\n    \"site\": \"mada\",\n    \"envMode\": \"DEMO_REPLAY\",\n   ",
+  "provenAt": "2027-01-01T04:07:17.300Z"
+}

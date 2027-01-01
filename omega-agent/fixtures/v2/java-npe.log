@@ -1,0 +1,5 @@
+2025-11-03 11:22:10,441 ERROR [io.undertow.request] (default task-88) UT005023: Exception handling request to /premia/api/claims/submit
+2025-11-03 11:22:10,448 ERROR [stderr] (default task-88) java.lang.NullPointerException: Cannot invoke "com.premia.claims.ClaimContext.getPolicyId()" because "ctx" is null
+2025-11-03 11:22:10,449 ERROR [stderr] (default task-88) 	at com.premia.claims.SubmitHandler.handle(SubmitHandler.java:214)
+2025-11-03 11:22:10,450 ERROR [stderr] (default task-88) 	at io.undertow.servlet.handlers.ServletHandler.handleRequest(ServletHandler.java:74)
+2025-11-03 11:22:11,002 WARN  [com.premia.claims] (default task-88) Claim submit aborted due to unexpected NullPointerException

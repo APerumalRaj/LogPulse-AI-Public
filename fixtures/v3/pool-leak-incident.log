@@ -1,0 +1,8 @@
+2026-12-29 22:10:01.112 WARN  [billing-worker-3] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Connection is not available, request timed out after 2000ms.
+2026-12-29 22:10:01.118 ERROR [http-nio-8080-exec-14] com.example.billing.InvoiceService - generateInvoice failed for account=A100
+java.sql.SQLException: Connection is not available: pool exhausted (max=4)
+	at com.example.billing.db.ConnectionPool.borrow(ConnectionPool.java:24)
+	at com.example.billing.InvoiceService.generateInvoice(InvoiceService.java:29)
+	at com.example.billing.web.InvoiceController.create(InvoiceController.java:41)
+2026-12-29 22:10:01.201 INFO  [health] actuator - status=UP db=UP
+2026-12-29 22:10:02.004 WARN  [billing-worker-5] APP_TIMEOUT secondary symptom while waiting for pool — do not assume upstream rating solely

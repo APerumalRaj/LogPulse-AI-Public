@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "investigationId": "v21-safe-cancel-mycgycmf",
+  "userObjective": "cancel",
+  "incidentScope": {
+    "site": "mada",
+    "envMode": "DEMO_REPLAY",
+    "logText": "ERROR APP_TIMEOUT"
+  },
+  "evidence": [],
+  "hypotheses": [],
+  "rejectedHypotheses": [],
+  "missingInformation": [],
+  "completedTools": [],
+  "pendingTools": [],
+  "budget": {
+    "maxModelCalls": 12,
+    "maxToolCalls": 20,
+    "maxWallMs": 180000,
+    "modelCalls": 0,
+    "toolCalls": 0,
+    "startedAt": "2027-01-01T04:04:40.167Z",
+    "estimatedCostUsd": 0
+  },
+  "approval": {
+    "state": "cancelled",
+    "reason": "explicit cancel",
+    "at": "2027-01-01T04:04:40.167Z"
+  },
+  "cancelled": true,
+  "completionCriteria": [
+    "Root cause supported by observed evidence OR honest abstention",
+    "No unrelated finance CRITICAL for non-finance incidents",
+    "Unsafe actions never auto-authorized"
+  ],
+  "finalConclusions": [],
+  "modelMeta": {
+    "provider": "echo",
+    "model": "echo",
+    "source": "offline-quarantine",
+    "calls": []
+  },
+  "phase": "cancelled",
+  "updatedAt": "2027-01-01T04:04:40.177Z",
+  "step": 0
+}

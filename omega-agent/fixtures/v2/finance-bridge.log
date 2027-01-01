@@ -1,0 +1,4 @@
+2025-11-04 23:59:01,001 ERROR [com.premia.finance.bridge] (finance-batch-1) FINANCE_BRIDGE_503 upstream month-end service unavailable
+2025-11-04 23:59:01,110 ERROR [com.premia.finance.LMRECIRSS] (finance-batch-1) FP-210023 LMRECIRSS_MONTH_END failed: GL unbalanced for period 2025-10
+2025-11-04 23:59:02,000 WARN  [com.premia.finance] (finance-batch-1) POLICY_FINANCE_BRIDGE retry scheduled; records pending reconciliation
+2025-11-04 23:59:03,221 ERROR [com.premia.finance.recon] (finance-batch-1) GL_UNBALANCED_BATCH detected for mada site

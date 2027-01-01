@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident review · LogPulse AI</title>
+  <link rel="icon" href="pulse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap row">
+      <div class="brand"><img src="pulse.svg" width="34" height="34" alt="">LogPulse <span>AI</span></div>
+      <span class="product">Premia support</span>
+      <div class="mode"><svg aria-hidden="true"><use href="#clock"/></svg><span id="mode">Local workspace</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head row">
+      <h1>Incident review</h1>
+      <div class="tools row">
+        <span id="lastCheck" class="muted"></span>
+        <button class="primary" type="button" id="checkNow" disabled>
+          <svg aria-hidden="true"><use href="#refresh"/></svg><span>Check now</span>
+        </button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to use the local incident workspace.</noscript>
+    <div id="notice" class="notice" role="status" aria-live="polite">Opening the local workspace…</div>
+    <div id="workspace" hidden>
+      <section id="monitor" class="panel monitor" aria-label="Oracle connection" hidden>
+        <div class="row">
+          <h2><svg aria-hidden="true"><use href="#db"/></svg>Oracle connection</h2>
+          <span id="profile" class="tag"></span><span id="connection" class="tag"></span>
+          <button id="connect" type="button" class="positive">Test connection</button>
+          <button id="disconnect" type="button">Disconnect</button>
+        </div>
+        <p id="connectionReason" role="status"></p>
+        <p class="muted"><span id="probe"></span> · Select another reviewed schema profile in the private launcher and restart. No credentials are entered here.</p>
+      </section>
+      <section aria-label="Source status" class="source panel">
+        <div class="source-main">
+          <span class="source-icon"><svg aria-hidden="true"><use href="#db"/></svg></span>
+          <div><strong id="sourceTitle"></strong><span id="sourceContext"></span></div>
+        </div>
+        <div><span>Source window</span><strong id="window"></strong></div>
+        <div><span>Latest collection</span><strong id="readCount"></strong></div>
+        <div><span>Schedule</span><strong id="schedule"></strong></div>
+        <span id="quality" class="tag"></span>
+      </section>
+      <p id="sourceNote" class="notice warn" hidden></p>
+      <section id="runner" class="notice warn" aria-label="Separate runner observation" hidden>
+        <strong id="runResult"></strong>
+        <p id="runSummary"></p>
+        <p>This is not a captured Oracle log or scheduled detection. A matching time cannot establish attribution.</p>
+      </section>
+      <div class="layout">
+        <aside>
+          <section class="panel queue">
+            <div class="section-head row">
+              <h2>Incidents <span id="incidentCount" class="count"></span></h2>
+              <select id="filter" aria-label="Filter incidents by status">
+                <option value="">All states</option>
+                <option value="OPEN">Open</option>
+                <option value="ACKNOWLEDGED">Acknowledged</option>
+                <option value="RESOLVED">Resolved</option>
+              </select>
+            </div>
+            <div id="incidentList"></div>
+            <div class="row section-head candidate-head">
+              <h2>Review candidates <span id="candidateCount" class="count"></span></h2>
+            </div>
+            <div id="candidateList"></div>
+          </section>
+          <section class="panel totals">
+            <h2><svg aria-hidden="true"><use href="#activity"/></svg>Scope totals</h2>
+            <dl>
+              <div><dt>Recorded events</dt><dd id="total"></dd></div>
+              <div><dt>Leading ORA-06502</dt><dd id="leading"></dd></div>
+              <div><dt>Premium matches</dt><dd id="matches"></dd></div>
+              <div><dt>Posting rejections</dt><dd id="financeCount"></dd></div>
+              <div><dt>Separate events</dt><dd id="separate"></dd></div>
+            </dl>
+            <p class="muted">Matching requires both codes and the phrase on a single event.</p>
+          </section>
+          <section class="panel mail-card" id="mailCard">
+            <h2><svg aria-hidden="true"><use href="#mail"/></svg>Notification</h2>
+            <strong id="mailSummary"></strong>
+            <p id="mailReason" class="muted"></p>
+            <button class="link" type="button" id="openMail">View preview<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </section>
+        </aside>
+        <div class="content">
+          <nav class="panel case-nav" id="caseNav" aria-label="Selected case shortcuts" hidden>
+            <strong id="caseSource"></strong>
+            <button type="button" data-jump="detail">Next check</button>
+            <button type="button" data-jump="investigation">Evidence</button>
+            <button type="button" data-jump="opinionPanel">INIA</button>
+            <button type="button" data-jump="draftPanel">Drafts</button>
+            <button type="button" data-jump="records">Records</button>
+          </nav>
+          <section class="panel detail" id="detail" tabindex="-1" aria-label="Selected incident">
+            <div class="detail-head">
+              <div>
+                <div class="row eyebrow"><span id="incidentId"></span><span class="tag" id="reviewState"></span>
+                  <span class="tag" id="priorityTag" hidden></span><span class="tag" id="simulated" hidden>Simulated case</span>
+                </div>
+                <h2 id="family"></h2>
+              </div>
+              <div class="row" id="actions">
+                <button id="ack" type="button">Acknowledge</button>
+                <button id="resolve" type="button" class="positive"><svg aria-hidden="true"><use href="#check"/></svg>Resolve</button>
+              </div>
+            </div>
+            <dl class="metrics">
+              <div><dt>Occurrences</dt><dd id="occurrences"></dd></div>
+              <div><dt>Masked labels</dt><dd id="labels"></dd></div>
+              <div><dt>First seen</dt><dd id="first"></dd></div>
+              <div><dt>Last seen</dt><dd id="last"></dd></div>
+              <div><dt>Span</dt><dd id="span"></dd></div>
+            </dl>
+            <p class="muted" id="impact"></p>
+            <section class="brief finance" id="finance" hidden>
+              <div class="row brief-head">
+                <h3><svg aria-hidden="true"><use href="#note"/></svg>Finance posting review</h3>
+                <span id="financeLevel" class="tag info"></span>
+                <span id="suggestion"></span>
+              </div>
+              <p id="codes"></p>
+              <p id="condition"></p>
+              <p class="next"><strong>Next check</strong> <span id="financeNext"></span></p>
+              <details>
+                <summary>Evidence, correction and retest</summary>
+                <p id="financeEvidence"></p>
+                <p>Ask the finance owner to trace the first divergence. Only use an approved correction after verification. Never change amounts to force a balance.</p>
+                <p>Supervised retest criteria: balanced groups, one intended result and no duplicate. No automatic re-posting.</p>
+              </details>
+            </section>
+            <section class="brief" id="brief">
+              <div class="row brief-head">
+                <h3><svg aria-hidden="true"><use href="#note"/></svg>Support brief</h3>
+                <span class="tag" id="evidenceLevel"></span><span id="origin"></span>
+                <button id="generate" type="button" hidden>Explain with Gemini</button>
+              </div>
+              <p id="explanation"></p>
+              <p class="next"><strong>Next check</strong> <span id="nextCheck"></span></p>
+              <p class="model-note" id="modelNote" hidden></p>
+              <details>
+                <summary>Evidence and limits</summary>
+                <p id="basis"></p><p id="limits"></p><p id="missing"></p>
+              </details>
+            </section>
+          </section>
+          <section class="panel investigation" id="investigation" tabindex="-1" aria-label="Investigation" hidden>
+            <div class="row panel-title">
+              <h2><svg aria-hidden="true"><use href="#activity"/></svg>Investigation</h2>
+              <select id="versions" aria-label="Assessment version"></select>
+              <button id="checkEvidence" type="button" hidden>Check evidence</button>
+              <button id="investigate" type="button" class="positive">Investigate</button>
+              <button id="reassess" type="button" title="Run a fresh assessment; the accepted decision stays in history">Re-assess</button>
+            </div>
+            <p id="investigationStatus" class="muted" role="status"></p>
+            <p id="preflight" class="muted" hidden></p>
+            <p id="urgent" class="notice critical" hidden></p>
+            <div id="decisionBody" hidden>
+              <div class="decision-grid">
+                <div class="recommendation">
+                  <h3>First recommendation</h3>
+                  <strong id="planHeadline"></strong>
+                  <p id="planText"></p>
+                  <p id="planStatus" class="muted"></p>
+                </div>
+                <div class="recommendation">
+                  <h3>Revised recommendation</h3>
+                  <strong id="finalHeadline"></strong>
+                  <p id="finalText"></p>
+                  <p id="finalStatus" class="muted"></p>
+                </div>
+                <div class="recommendation effective">
+                  <h3>Policy decision</h3>
+                  <strong id="policyHeadline"></strong>
+                  <p id="policyText"></p>
+                  <p id="policyRule" class="muted"></p>
+                </div>
+              </div>
+              <ul class="reasons" id="reasons"></ul>
+            </div>
+            <div class="case-facts">
+              <h3>Facts and evidence <span id="level" class="count"></span></h3>
+              <p id="facts"></p>
+              <dl id="findings"></dl>
+              <p id="enabledChecks" class="muted"></p>
+            </div>
+            <details class="second-opinion" id="opinionPanel">
+              <summary>Manual INIA cross-check</summary>
+              <p id="simulationNote" class="model-note" hidden>Simulated feedback only. This exercise is not an INIA consultation.</p>
+              <p id="reviewed" class="muted"></p>
+              <p>Review the masked question first. Use your own approved INIA session. Record only the outcome here, never the reply or a session link.</p>
+              <textarea id="question" aria-label="Independent masked question" rows="5" readonly></textarea>
+              <div class="row">
+                <button id="copyQuestion" type="button">Copy masked question</button>
+                <button id="skipReview" type="button">Continue without INIA</button>
+              </div>
+              <div class="row choices">
+                <label>Analyst's interpretation
+                  <select id="opinion">
+                    <option value="">Select an outcome</option>
+                    <option value="AGREES">Agrees with the assessment</option>
+                    <option value="DISAGREES">Disagrees — review needed</option>
+                    <option value="NO_MATCH">No useful precedent</option>
+                    <option value="NEEDS_DATA">Needs one more check</option>
+                  </select>
+                </label>
+                <label id="requestedLabel" hidden>Requested check
+                  <select id="requested">
+                    <option value="">Select a check</option>
+                    <option value="ENDORSEMENT_PAIR">Linked failure and control</option>
+                    <option value="PACKAGE_RULE">Reviewed package rule</option>
+                    <option value="GL_PACKAGE_RULE">Reviewed finance package</option>
+                    <option value="FINANCE_RECONCILIATION">Event-time finance reconciliation</option>
+                    <option value="VALIDATION_RULE">Business validation rule</option>
+                    <option value="TRANSACTION_IMPACT">Transaction outcomes</option>
+                    <option value="CAPACITY_AT_EVENT">Space at event time</option>
+                    <option value="SERVICE_HEALTH">Independent service health</option>
+                    <option value="MANUAL">Other — manual investigation</option>
+                  </select>
+                </label>
+                <button id="recordReview" type="button" class="primary" disabled>Record INIA review</button>
+              </div>
+              <p class="muted">Unavailable evidence stays missing. Agreement cannot confirm the root cause.</p>
+            </details>
+          </section>
+          <section id="draftPanel" class="panel investigation" tabindex="-1" aria-label="Drafts for review" hidden>
+            <div class="row panel-title">
+              <h2><svg aria-hidden="true"><use href="#note"/></svg>Review drafts</h2>
+              <span class="tag quiet">Local only</span>
+              <button id="copyDraft" type="button">Copy draft</button>
+            </div>
+            <nav class="tabs" aria-label="Select draft">
+              <button type="button" data-draft="RCA">RCA</button>
+              <button type="button" data-draft="EMAIL">Support email</button>
+              <button type="button" data-draft="JIRA">Jira / JSM</button>
+            </nav>
+            <textarea id="draft" aria-label="Selected review draft" readonly rows="11"></textarea>
+            <div class="row choices">
+              <label>Edit analyst note
+                <select id="draftEdit" aria-label="Select reviewed analyst note"></select>
+              </label>
+              <button id="saveEdit" type="button" class="positive">Save edit</button>
+            </div>
+            <p class="muted">An edit creates a version and keeps the original evidence intact. No email or ticket is sent.</p>
+          </section>
+          <section id="empty" class="panel empty" hidden>
+            <h2>No grouped incident</h2>
+            <p id="emptyMessage"></p>
+          </section>
+          <section class="panel records" id="records" tabindex="-1" aria-label="Incident records">
+            <nav class="tabs" aria-label="Record type">
+              <button type="button" data-tab="matched"><span id="eventTitle">Matching events</span> <span class="count" id="matchedCount"></span></button>
+              <button type="button" data-tab="other">Other events <span class="count" id="otherCount"></span></button>
+              <button type="button" data-tab="history">History</button>
+              <button type="button" data-tab="email">Email <span class="count" id="mailCount"></span></button>
+            </nav>
+            <div id="eventPane">
+              <div class="scroll">
+                <table>
+                  <thead><tr><th>Source time</th><th>Leading code</th><th>Application codes</th><th>Category</th><th>Masked label</th><th>First collection · local</th></tr></thead>
+                  <tbody id="eventRows"></tbody>
+                </table>
+              </div>
+              <div id="pageControls" class="row pager" hidden>
+                <button id="previous" type="button">Previous</button><span id="range"></span>
+                <button id="next" type="button">Next</button>
+              </div>
+            </div>
+            <div id="historyPane" class="pane" hidden>
+              <h3>Review history</h3><ol class="timeline" id="historyList"></ol>
+              <p class="muted">A resolved episode stays closed. Only a new occurrence can open the next one.</p>
+            </div>
+            <div id="emailPane" class="pane" hidden>
+              <div class="row">
+                <h3>Masked email preview &amp; alert dispatch</h3>
+                <button id="sendAlertMail" type="button" class="positive">Send email alert</button>
+              </div>
+              <p id="mailDispatchStatus" role="status" class="muted"></p>
+              <div class="letter"><strong id="subject"></strong><p id="body"></p></div>
+              <p id="suppression"></p>
+              <ol class="timeline" id="outbox"></ol>
+              <h4>Alert mail delivery log</h4>
+              <div class="scroll">
+                <table>
+                  <thead><tr><th>Sent (UTC)</th><th>Incident</th><th>Severity</th><th>Mode</th><th>Status</th><th>Detail</th></tr></thead>
+                  <tbody id="mailHistoryRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="customRulesPanel" aria-label="Support custom rules and saved decisions">
+            <div class="row">
+              <h2>Support custom rules &amp; saved decisions</h2>
+              <span class="tag quiet">Local H2 · No secrets</span>
+              <button id="saveDecisionAsRule" type="button">Save current decision as rule</button>
+            </div>
+            <p class="muted">Add reusable rules by error code so future incidents can match locally. DB credentials and API keys remain private in Windows CMD (DPAPI) and are never entered here.</p>
+            <form id="customRuleForm" class="row choices" autocomplete="off">
+              <label>Site
+                <select id="ruleSite">
+                  <option value="ALL" selected>ALL</option>
+                  <option value="PRIMARY">PRIMARY</option>
+                  <option value="MADA">MADA</option>
+                </select>
+              </label>
+              <label>Error code <input id="ruleCode" type="text" placeholder="e.g. FP-210023" maxlength="64" required></label>
+              <label>Category <input id="ruleCategory" type="text" value="FINANCE_CONTROL" maxlength="32" required></label>
+              <label>Severity
+                <select id="ruleSeverity">
+                  <option value="LOW">LOW</option>
+                  <option value="MEDIUM" selected>MEDIUM</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                </select>
+              </label>
+              <label>Route
+                <select id="ruleRoute">
+                  <option value="KEEP_IN_LOG">KEEP_IN_LOG</option>
+                  <option value="ANALYST_REVIEW" selected>ANALYST_REVIEW</option>
+                  <option value="ESCALATE_SUPPORT">ESCALATE_SUPPORT</option>
+                </select>
+              </label>
+              <label>Recommended action <input id="ruleAction" type="text" placeholder="Next verification step" maxlength="240"></label>
+              <button id="addCustomRule" type="submit" class="positive">Save rule</button>
+            </form>
+            <p id="ruleStatus" role="status" class="muted"></p>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Site</th><th>Code</th><th>Category</th><th>Severity</th><th>Route</th><th>Source</th><th>Action</th><th></th></tr></thead>
+                <tbody id="customRulesRows"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="hackathonOpsPanel" aria-label="Multi-site server logs, DB reconciliation, history cache, and INIA hook">
+            <div class="row">
+              <h2>Multi-Site Operations &amp; Reconciliation</h2>
+              <span class="tag quiet" id="iniaModeBadge">INIA: Checking...</span>
+              <span class="tag quiet">UI Queue: &lt; High · Email: Critical</span>
+            </div>
+            <p class="muted">Live coverage across Primary (PREMIA DB + App Logs) and Second Site (Mada — Server Logs Only), real SQL Month-End DB Recon (<code>lmrecirss</code>), Site-Scoped History Cache Reuse, and Live/Fallback INIA Hook.</p>
+            <div class="row choices">
+              <label>Site
+                <select id="opsSite">
+                  <option value="MADA" selected>Mada (Server Logs Only)</option>
+                  <option value="PRIMARY">Primary (PREMIA App + DB)</option>
+                </select>
+              </label>
+              <label>Ingestion Mode
+                <select id="opsEnvMode">
+                  <option value="DEMO_REPLAY" selected>Demo / Replay Mode</option>
+                  <option value="DEV_WINSCP">Dev (WinSCP Drop Folder)</option>
+                  <option value="UAT_RDP">UAT (RDP Snapshot Folder)</option>
+                </select>
+              </label>
+              <label>Recon Check
+                <select id="opsReconCheck">
+                  <option value="LMRECIRSS_MONTH_END" selected>lmrecirss (Month-End LIC)</option>
+                  <option value="POLICY_FINANCE_BRIDGE">premia_fin_outbox (Approved -> Fin)</option>
+                  <option value="GL_UNBALANCED_BATCH">gl_interface_err (Clean Check)</option>
+                  <option value="PREMIA_ERROR_LOG_LIVE">PREMIA_ERROR_LOG (Live Oracle Count)</option>
+                </select>
+              </label>
+              <label><input id="opsDryRun" type="checkbox" checked> Safe Dry-Run (mock email)</label>
+              <button id="runMadaIngest" type="button" class="positive">Ingest &amp; Analyze Server Logs</button>
+              <button id="runLmrecirssRecon" type="button">Run SQL DB Recon</button>
+              <button id="runIniaCheck" type="button">Check INIA Inheritance</button>
+            </div>
+            <details style="margin:8px 0;">
+              <summary class="muted">Optional: Paste custom server log snippet to ingest directly</summary>
+              <textarea id="opsCustomLog" rows="4" style="width:100%;margin-top:6px;" placeholder="Paste raw WildFly / PREMIA / Mada log lines here (leave blank to read drop folder or samples/*.log)"></textarea>
+            </details>
+            <p id="opsStatus" role="status" class="muted"></p>
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <h4>Server Log Triage (Repeated Pattern Detection, Ticket Queue &amp; Cache Reuse)</h4>
+              <label class="muted">Routing Filter
+                <select id="opsSevFilter">
+                  <option value="ALL" selected>All Severities</option>
+                  <option value="UNDER_HIGH">&lt; High (UI Queue: LOW / MEDIUM)</option>
+                  <option value="HIGH_CRIT">High &amp; Critical (Escalated / Email)</option>
+                </select>
+              </label>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Site</th><th>Mode / Origin</th><th>Signature</th><th>Severity</th><th>Route</th><th>Occ</th><th>Cache</th><th>INIA</th><th>Ticket &amp; Action</th><th>RCA Summary</th></tr></thead>
+                <tbody id="serverLogRows"></tbody>
+              </table>
+            </div>
+            <h4>Month-End DB Reconciliation Checks (Real SQL Execution)</h4>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Checked (UTC)</th><th>Check</th><th>Table</th><th>SQL Engine / ms</th><th>Records</th><th>Severity</th><th>Alert</th><th>Summary</th></tr></thead>
+                <tbody id="reconRows"></tbody>
+              </table>
+            </div>
+            <h4>Persisted RCA History Cache (Site-Scoped Zero-Token Reuse)</h4>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Signature</th><th>Site</th><th>Severity</th><th>Route</th><th>Hits</th><th>Source</th><th>Cached RCA</th></tr></thead>
+                <tbody id="historyCacheRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer id="freshness"></footer>
+    </div>
+  </main>
+</body>
+</html>

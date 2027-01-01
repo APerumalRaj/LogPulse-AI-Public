@@ -1,0 +1,6 @@
+2026-12-30 01:50:10.001 ERROR [http-nio-8080-exec-4] UT005023: Exception handling request
+java.lang.NullPointerException: Cannot invoke String.hashCode() because premium is null
+	at com.example.billing.remote.RatingClient.rate(RatingClient.java:14)
+	at com.example.billing.InvoiceService.generateInvoice(InvoiceService.java:25)
+	at com.example.billing.web.InvoiceController.create(InvoiceController.java:41)
+2026-12-30 01:50:10.040 INFO  [health] status=UP

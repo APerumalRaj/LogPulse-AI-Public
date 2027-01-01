@@ -1,0 +1,5 @@
+2026-12-30 04:11:44.100 WARN  [http-nio-8080-exec-2] APP_TIMEOUT calling rating service after 3000ms
+2026-12-30 04:11:44.110 ERROR [billing] SocketTimeoutException: Read timed out
+	at com.example.billing.remote.RatingClient.rate(RatingClient.java:12)
+	at com.example.billing.InvoiceService.generateInvoice(InvoiceService.java:25)
+2026-12-30 04:11:44.200 INFO  [health] status=UP db=UP

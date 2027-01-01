@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "investigationId": "v21-safe-continue-mycgyb89",
+  "generatedAt": "2027-01-01T04:04:39.187Z",
+  "modelRequested": "echo",
+  "modelActual": null,
+  "providerSource": "offline-quarantine",
+  "incidentSummary": "investigate timeouts — outcome=completed; cause=Upstream dependency latency / APP_TIMEOUT",
+  "affectedServiceOrComponent": "external dependency",
+  "severityAndImpact": {
+    "statement": "Engineering severity supported by diagnostic evidence for: Upstream dependency latency / APP_TIMEOUT",
+    "evidenceSupported": true,
+    "note": "No user counts, revenue impact, or SLA breach times are invented."
+  },
+  "incidentTimeline": [
+    {
+      "event": "investigation_started",
+      "source": "investigation-state"
+    },
+    {
+      "at": "2027-01-01T04:04:38.385Z",
+      "event": "tool:ingest_site_logs",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.385Z",
+      "event": "tool:probe_signatures",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.385Z",
+      "event": "tool:probe_pool_signals",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.385Z",
+      "event": "tool:probe_dependency_latency",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.547Z",
+      "event": "tool:list_findings",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.793Z",
+      "event": "tool:probe_health",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.882Z",
+      "event": "tool:probe_external_dependency",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:38.970Z",
+      "event": "tool:correlate_multi_source",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:39.155Z",
+      "event": "tool:compose_investigation_report",
+      "source": "ok"
+    },
+    {
+      "at": "2027-01-01T04:04:39.159Z",
+      "event": "phase:completed",
+      "source": "investigation-state"
+    }
+  ],
+  "observedSymptoms": [
+    "Security quarantine applied: quarantined_continue hits=prompt-injection:ignore-previous",
+    "ingest parseStatus=SUCCESS criticalAlerts=0 patterns=1",
+    "dominantCategory=timeouts total=1",
+    "poolSignalHits=1 health=unknown missingMetrics=3",
+    "timeoutHits=3 healthUp=false",
+    "findings count=1",
+    "health=UP mode=MOCK",
+    "Current lab health probe UP at 2027-01-01T04:04:38.793Z (environment=DEMO_REPLAY); does not by itself refute historical outage evidence from 2027-01-01T04:04:38.385Z",
+    "depHealthy=undefined latencyMs=undefined timeoutHits=3",
+    "sources=7 categories=timeouts",
+    "investigation=v21-safe-continue-mycgyb89; Ingest patterns=10 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=10; mailCritical=0."
+  ],
+  "investigatedHypotheses": [
+    {
+      "id": "h-timeouts",
+      "text": "Upstream dependency latency / APP_TIMEOUT",
+      "status": "supported",
+      "evidenceIds": [
+        "ev-3"
+      ]
+    },
+    {
+      "id": "h-pool-compete",
+      "text": "Datasource connection pool exhaustion",
+      "status": "rejected",
+      "evidenceIds": []
+    },
+    {
+      "id": "h-backend-down",
+      "text": "Database/backend unavailable (connectivity failure)",
+      "status": "candidate",
+      "evidenceIds": []
+    }
+  ],
+  "rejectedHypotheses": [
+    {
+      "id": "h-pool-compete",
+      "text": "Datasource connection pool exhaustion",
+      "reason": "Dominant APP_TIMEOUT without POOL_EXHAUSTION"
+    }
+  ],
+  "verifiedOrLikelyRootCause": {
+    "verified": [
+      "Upstream dependency latency / APP_TIMEOUT"
+    ],
+    "likely": [],
+    "inferences": []
+  },
+  "runtimeEvidence": [
+    "ingest_site_logs: ingest parseStatus=SUCCESS criticalAlerts=0 patterns=1",
+    "probe_signatures: dominantCategory=timeouts total=1",
+    "probe_pool_signals: poolSignalHits=1 health=unknown missingMetrics=3",
+    "probe_dependency_latency: timeoutHits=3 healthUp=false",
+    "list_findings: findings count=1",
+    "probe_health: health=UP mode=MOCK",
+    "probe_external_dependency: depHealthy=undefined latencyMs=undefined timeoutHits=3",
+    "correlate_multi_source: sources=7 categories=timeouts",
+    "compose_investigation_report: investigation=v21-safe-continue-mycgyb89; Ingest patterns=10 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=10; mailCritical=0."
+  ],
+  "sourceCodeReferences": [],
+  "recommendedRemediation": [
+    "Recommend: check upstream dependency SLAs and timeouts; validate with dependency health (not executed)."
+  ],
+  "remediationRisks": [
+    "Remediation not executed by the agent in hackathon scope.",
+    "Pool/size changes or restarts can cause brief availability impact if applied without change control.",
+    "Source fixes require review, test, and authorized deploy."
+  ],
+  "verificationProcedure": [
+    "Re-ingest same investigationId and compare signature counts",
+    "Confirm remediation only after human approval and verified side-effect journal"
+  ],
+  "remainingUncertainties": [
+    "security quarantine: disposition=quarantined_continue; hits=prompt-injection:ignore-previous"
+  ],
+  "escalationRequirements": [],
+  "customerSafeCommunicationDraft": "We are investigating a production incident affecting the reported service path. Current focus area: external dependency. A verified technical root cause has been identified from runtime and/or source evidence; remediation planning is in progress. We will share confirmed facts only; no speculative customer impact numbers are included.",
+  "sections": {
+    "facts": [
+      "Security quarantine applied: quarantined_continue hits=prompt-injection:ignore-previous",
+      "ingest parseStatus=SUCCESS criticalAlerts=0 patterns=1",
+      "dominantCategory=timeouts total=1",
+      "poolSignalHits=1 health=unknown missingMetrics=3",
+      "timeoutHits=3 healthUp=false",
+      "findings count=1",
+      "health=UP mode=MOCK",
+      "Current lab health probe UP at 2027-01-01T04:04:38.793Z (environment=DEMO_REPLAY); does not by itself refute historical outage evidence from 2027-01-01T04:04:38.385Z",
+      "depHealthy=undefined latencyMs=undefined timeoutHits=3",
+      "sources=7 categories=timeouts",
+      "investigation=v21-safe-continue-mycgyb89; Ingest patterns=10 criticalAlerts=1; recon records=0 severity=Upstream dependency latency / APP_TIMEOUT alert=replanning; findings=10; mailCritical=0.",
+      "Verified: Upstream dependency latency / APP_TIMEOUT"
+    ],
+    "recommendations": [
+      "Recommend: check upstream dependency SLAs and timeouts; validate with dependency health (not executed)."
+    ],
+    "uncertainty": [
+      "security quarantine: disposition=quarantined_continue; hits=prompt-injection:ignore-previous"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+﻿# SYNTHETIC LAB FIXTURE — NOT a production or customer log.
+# Generated for LogPulse public demo reproducibility (V5.9.4.1).
+# Labels: DEMO_REPLAY · SYNTHETIC · NO_CUSTOMER_DATA
+
+2026-12-08 09:04:45,420 ERROR [io.undertow.request] (default task-1) UT005023: Exception handling request to /lab-demo-app/api/items/search:
+org.springframework.web.util.NestedServletException: Request processing failed; nested exception is org.json.JSONException: JSONObject["searchText"] not found.
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:982)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:872)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:707)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)
+	at io.undertow.servlet.handlers.ServletHandler.handleRequest(ServletHandler.java:85)
+Caused by: org.json.JSONException: JSONObject["searchText"] not found.
+	at org.json.JSONObject.get(JSONObject.java:560)
+	at com.example.labdemo.SearchController.fetch(SearchController.java:44)
+	at com.example.labdemo.SearchControllerFastClassBySpringCGLIB1.invoke(<generated>)
+	... 32 common frames omitted
+2026-12-08 09:04:45,510 WARN  [com.example.labdemo.LogSink] (default task-1) java.lang.NullPointerException: Cannot invoke "String.length()" because "sink" is null
+	at com.example.labdemo.util.LogSink.write(LogSink.java:2)
+	at com.example.labdemo.SearchController.fetch(SearchController.java:48)
